@@ -1,8 +1,4 @@
-{
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   programs.hyprland = {
@@ -22,41 +18,15 @@
   };
   programs.dconf.enable = true;
 
-  # Standalone Thunar: https://wiki.nixos.org/wiki/Thunar
-  # The NixOS module also enables Xfconf and registers Thunar's services.
-  programs.thunar = {
-    enable = true;
-    plugins = [
-      (pkgs.thunar-archive-plugin.overrideAttrs (old: {
-        # The plugin searches its own libexec directory; Xarchiver ships its
-        # adapter separately, so make it discoverable there.
-        postInstall = (old.postInstall or "") + ''
-          ln -s ${pkgs.xarchiver}/libexec/thunar-archive-plugin/xarchiver.tap \
-            $out/libexec/thunar-archive-plugin/xarchiver.tap
-        '';
-      }))
-    ];
-  };
   services.gvfs.enable = true;
-  services.tumbler.enable = true;
 
-  # Install the complete runtime here; Quickshell discovers independent user QML.
-  # Explicit PAM/portal/GeoClue/greeter integration is system environment only.
+  # Install the runtime and system integration; appearance policy stays in nullshell.
   programs.nullshell = {
     enable = true;
     appearance.portal.enable = true;
-    appearance.geoclue.enable = true;
     greeter.enable = true;
     greeter.appearance.sourceUser = "xen";
   };
-
-  # NixOS currently omits GeoClue's upstream IP-source defaults. City-level
-  # requests need this fallback when Wi-Fi positioning is unavailable.
-  environment.etc."geoclue/geoclue.conf".text = lib.mkAfter ''
-    [ip]
-    enable=true
-    method=ichnaea
-  '';
 
   # Bind the optional monitor helper to the graphical session that starts it.
   systemd.user.services.hyprmoncfgd = {
@@ -95,7 +65,7 @@
     pavucontrol
     udiskie
 
-    # Backend for Thunar's archive plugin, also usable as a standalone GUI.
+    # Standalone archive manager.
     xarchiver
 
     # Session-wide appearance assets are also available to the greeter.

@@ -6,20 +6,6 @@
     withUWSM = true;
   };
 
-  xdg.portal.xdgOpenUsePortal = true;
-  xdg.portal.extraPortals = [
-    pkgs.xdg-desktop-portal-gtk
-  ];
-  xdg.portal.config.hyprland = {
-    default = [
-      "hyprland"
-      "gtk"
-    ];
-  };
-  programs.dconf.enable = true;
-
-  services.gvfs.enable = true;
-
   # Install the runtime and system integration; appearance policy stays in nullshell.
   programs.nullshell = {
     enable = true;

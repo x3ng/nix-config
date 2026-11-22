@@ -14,12 +14,6 @@
     greeter.appearance.sourceUser = "xen";
   };
 
-  # Bind the optional monitor helper to the graphical session that starts it.
-  systemd.user.services.hyprmoncfgd = {
-    overrideStrategy = "asDropin";
-    partOf = [ "graphical-session.target" ];
-  };
-
   services = {
     logind.settings.Login = {
       HandleLidSwitch = "suspend";
@@ -29,9 +23,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    # Hyprland-session components; keep these with the optional compositor module.
-    hyprmoncfg
-
     # Toolkit appearance settings for this session without a desktop control center.
     nwg-look
     qt6Packages.qt6ct

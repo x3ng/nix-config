@@ -1,6 +1,6 @@
 { ... }:
 
 {
-  # Configs are maintained in ~/.dotfiles/keyd and manually deployed to /etc/keyd.
+  # Enable the service; this module does not install rules in /etc/keyd.
   services.keyd.enable = true;
 }

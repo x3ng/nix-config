@@ -10,8 +10,7 @@
         efiSupport = true;
         device = "nodev";
 
-        # Optional appearance config is deployed independently by dotfiles.
-        # Keep NixOS in charge of boot entries; missing dotfiles use the normal menu.
+        # Keep boot entries under NixOS control; custom.cfg is optional.
         theme = null;
         splashImage = null;
         extraConfig = ''

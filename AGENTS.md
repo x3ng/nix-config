@@ -1,14 +1,13 @@
 # Repository boundaries
 
-## Current policy: installation and environment only
+## Ownership
 
-Nix and Home Manager are currently used for software installation and the
-runtime environment. Home Manager is not permission to take ownership of the
-user's application configuration.
+NixOS owns system configuration and integration. Home Manager is used for user
+software and its runtime environment, not ownership of application preferences.
 
-- Keep application settings, desktop/QML source, dotfiles and runtime state out
-  of Nix/Home Manager management. Their owners remain the user and their
-  independent repositories.
+- Do not manage personal application settings, user source checkouts or runtime
+  state. Documentation and comments must not prescribe another checkout's path,
+  branch, installation or update workflow.
 - Do not add `home.file`, `xdg.configFile`, out-of-store configuration symlinks,
   activation scripts that copy/update a checkout, or generated application
   configuration merely to integrate an installed package.
@@ -19,9 +18,9 @@ user's application configuration.
 - Keep native upstream commands native. Do not replace the user's global
   `quickshell` (or another upstream command) with a project-specific wrapper.
   Any necessary compatibility wrapper must have a project-specific name.
-- Session startup and personal desktop policy belong in dotfiles. Installing a
-  package does not authorize starting it, enabling unrelated sessions, reloading
-  the desktop, or restarting a locker/authentication agent.
+- Personal session startup and desktop preferences are outside this repository's
+  scope. Installing a package does not authorize starting it, enabling unrelated
+  sessions, reloading the desktop, or restarting a locker/authentication agent.
 - System-level integration that an explicitly requested component requires
   (for example PAM or greetd) must remain explicit and separate from application
   preferences; it must not acquire ownership of user configuration.

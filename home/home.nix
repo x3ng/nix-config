@@ -27,6 +27,7 @@
     ./modules/zoxide.nix
     ./modules/direnv.nix
     ./modules/firefox.nix
+    ./modules/mpv.nix
     ./modules/trash.nix
     ./modules/fcitx5.nix
   ];

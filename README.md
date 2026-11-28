@@ -36,5 +36,12 @@ nh home switch path:.
 `path:.` includes local untracked files in the flake source. To update one input,
 run `nix flake update <input>` and review `flake.lock` before building.
 
+When the upstream binary cache is slow or unreachable, pass temporary mirror
+substituters as extra Nix arguments:
+
+```sh
+nh os switch path:. -- --option substituters "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.bfsu.edu.cn/nix-channels/store https://mirror.sjtu.edu.cn/nix-channels/store https://cache.nixos.org"
+```
+
 A normal NixOS switch does not partition or format disks. Disko provisioning
 is a separate, explicit operation.

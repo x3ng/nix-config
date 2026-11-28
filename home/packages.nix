@@ -78,10 +78,8 @@
     chromium
 
     # Common user tools, kept available when changing the desktop session.
+    lxqt.pcmanfm-qt
     imv
-    meld
-    baobab
-    catfish
     kdePackages.okular
 
     ffmpeg
@@ -105,7 +103,6 @@
     # Networking and remote access
     nmap
     aria2
-    motrix
     rayburst
     proxychains-ng
     tigervnc

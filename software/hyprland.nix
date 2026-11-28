@@ -11,7 +11,6 @@
     enable = true;
     appearance.portal.enable = true;
     greeter.enable = true;
-    greeter.appearance.sourceUser = "xen";
   };
 
   services = {

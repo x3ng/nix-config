@@ -17,6 +17,7 @@
     ../../software/networkmanager.nix
     ../../software/firewall.nix
     ../../software/localsend.nix
+    ../../software/openssh.nix
     ../../software/tailscale.nix
     ../../software/mihomo.nix
     ../../software/clash-verge.nix

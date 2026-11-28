@@ -8,4 +8,6 @@
   services.udev.packages = [ pkgs.libmtp.out ];
   # User-space mounts, including AppImage, portals, GVfs and tools such as sshfs.
   programs.fuse.enable = true;
+  # Compressed in-RAM swap; keeps memory headroom without disk wear.
+  zramSwap.enable = true;
 }

@@ -29,7 +29,6 @@
   userGroups = [
     "libvirtd"
     "kvm"
-    "qemu"
   ];
 
 }

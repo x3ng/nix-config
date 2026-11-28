@@ -1,6 +1,6 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchFromGitHub,
 }:
 
@@ -10,7 +10,7 @@ let
     owner = "jiaxiaochu";
     repo = "font";
     rev = "613a015764a97901c4de077b71e1d60f17254e87";
-    sha256 = "sha256-TbkfnjGazEciR1KxdtSHtKFTTbcQ3uXy9dFMSu1G+BQ=";
+    hash = "sha256-TbkfnjGazEciR1KxdtSHtKFTTbcQ3uXy9dFMSu1G+BQ=";
   };
 
   # Latin fonts (Arial, Calibri, Consolas, etc.) + symbol fonts (Wingding, Symbol, etc.)
@@ -18,10 +18,10 @@ let
     owner = "BannedPatriot";
     repo = "ttf-wps-fonts";
     rev = "8c980c24289cb08e03f72915970ce1bd6767e45a";
-    sha256 = "sha256-x+grMnpEGLkrGVud0XXE8Wh6KT5DoqE6OHR+TS6TagI=";
+    hash = "sha256-x+grMnpEGLkrGVud0XXE8Wh6KT5DoqE6OHR+TS6TagI=";
   };
 in
-stdenv.mkDerivation {
+stdenvNoCC.mkDerivation {
   pname = "fonts-completion";
   version = "unstable-2024";
 

@@ -1,7 +1,7 @@
 # GNOME desktop — backup desktop environment, not imported by default.
 #
 # To try it: add `../../software/gnome.nix` to hosts/<host>/default.nix and
-# comment out the currently active desktop module (software/cosmic.nix).
+# comment out the currently active desktop module (software/hyprland.nix).
 #
 # Extensions are installed here and enabled per-user in Extension Manager.
 # We deliberately do NOT seed org.gnome.shell.enabled-extensions: GSettings

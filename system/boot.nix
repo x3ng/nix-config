@@ -9,6 +9,7 @@
         enable = true;
         efiSupport = true;
         device = "nodev";
+        configurationLimit = 20;
 
         # Keep boot entries under NixOS control; custom.cfg is optional.
         theme = null;

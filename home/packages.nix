@@ -4,6 +4,7 @@
   home.packages = with pkgs; [
     # Language runtimes and toolchains
     gcc
+    gdb
     go
     nodejs
     python3
@@ -54,6 +55,7 @@
     nh
 
     # Terminal applications and editors
+    lsof
     chafa
     glow
     television
@@ -62,13 +64,14 @@
     foot
     tmux
     zellij
+    herdr
     btop
     fastfetch
 
     vim
     neovim
     emacs-pgtk
-    vscodium
+    vscode
     zed-editor
 
     # Desktop applications
@@ -94,6 +97,7 @@
     zathura
 
     # Documents and publishing
+    wpsoffice-cn
     pandoc
     typst
     texliveFull

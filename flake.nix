@@ -31,18 +31,8 @@
       disko,
       ...
     }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-        config = {
-          allowUnfree = true;
-        };
-      };
-    in
     {
       nixosConfigurations."ocean" = nixpkgs.lib.nixosSystem {
-        inherit system;
         specialArgs = { inherit nixos-hardware; };
         modules = [
           disko.nixosModules.disko
@@ -51,8 +41,8 @@
         ];
       };
 
-      homeConfigurations."xen" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
+      homeConfigurations."xen@ocean" = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
         modules = [
           ./home/home.nix
         ];

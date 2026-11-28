@@ -1,6 +1,8 @@
 { ... }:
 
 {
+  nixpkgs.config.allowUnfree = true;
+
   home = {
     username = "xen";
     homeDirectory = "/home/xen";

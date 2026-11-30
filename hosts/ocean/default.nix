@@ -26,6 +26,7 @@
     ../../software/cups.nix
     ../../software/podman.nix
     ../../software/libvirt.nix
+    ../../software/waydroid.nix
     ../../software/flatpak.nix
     ../../software/appimage.nix
     ../../software/steam.nix

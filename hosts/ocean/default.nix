@@ -30,7 +30,7 @@
     ../../software/flatpak.nix
     ../../software/appimage.nix
     ../../software/steam.nix
-    ../../software/hyprland.nix
+    ../../software/mango.nix
 
     # hardware — physical devices
     ../../hardware/firmware.nix

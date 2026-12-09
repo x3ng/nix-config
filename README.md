@@ -1,9 +1,12 @@
 # nix-config
 
-Personal NixOS and Home Manager configuration for software installation and its
-runtime environment. NixOS also manages host hardware, storage, system services,
-and system integration. This flake does not deploy or update personal application
-configuration.
+Personal NixOS and Home Manager configuration for the `ocean` host. NixOS
+manages hardware, storage, services, and system integration; Home Manager
+provides user software and its runtime environment. Some existing Home Manager
+modules also contain historical application settings.
+
+Repository ownership and instructions for agents are documented in
+[AGENTS.md](AGENTS.md).
 
 ## Layout
 
@@ -16,6 +19,9 @@ configuration.
 | `software/` | Optional system software and services |
 | `disko/` | Disk layouts and filesystems |
 | `home/` | Home Manager packages and runtime modules |
+
+The flake exposes `nixosConfigurations.ocean` and
+`homeConfigurations."xen@ocean"`.
 
 ## Usage
 
@@ -37,10 +43,11 @@ nh home switch path:.
 run `nix flake update <input>` and review `flake.lock` before building.
 
 When the upstream binary cache is slow or unreachable, pass temporary mirror
-substituters as extra Nix arguments:
+substituters as extra Nix arguments. Mirrors may differ in availability and
+speed depending on the package and network:
 
 ```sh
-nh os switch path:. -- --option substituters "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.bfsu.edu.cn/nix-channels/store https://mirror.sjtu.edu.cn/nix-channels/store https://cache.nixos.org"
+nh os switch path:. -- --option substituters "https://mirrors.ustc.edu.cn/nix-channels/store https://mirror.sjtu.edu.cn/nix-channels/store https://cache.nixos.org"
 ```
 
 A normal NixOS switch does not partition or format disks. Disko provisioning

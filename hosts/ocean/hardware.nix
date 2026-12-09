@@ -6,6 +6,9 @@
     ./hardware-configuration.nix
   ];
 
+  # The T480 throttled service subscribes to power-source changes via UPower.
+  services.upower.enable = true;
+
   # Local thermal policy in addition to the upstream T480 throttling workaround.
   services.thermald.enable = true;
 

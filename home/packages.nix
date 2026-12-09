@@ -65,6 +65,7 @@
     tmux
     zellij
     herdr
+    herdr-core
     btop
     fastfetch
 
@@ -81,6 +82,7 @@
     lxqt.pcmanfm-qt
     imv
     kdePackages.okular
+    anomaly-hex
 
     ffmpeg
     vlc

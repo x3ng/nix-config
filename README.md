@@ -51,3 +51,15 @@ nh os switch path:. -- --option substituters "https://mirrors.ustc.edu.cn/nix-ch
 
 A normal NixOS switch does not partition or format disks. Disko provisioning
 is a separate, explicit operation.
+
+## Generate a hardware configuration
+
+Run this on the target machine to generate `hardware-configuration.nix` in the
+current directory. When Disko manages the disk layout, use `--no-filesystems`
+to omit `fileSystems` and `swapDevices` from the hardware scan. Disko supplies
+those declarations from its layout. Omit the flag if you want the scan to
+include the machine's mounted filesystems and active swap devices.
+
+```sh
+nixos-generate-config --show-hardware-config --no-filesystems > hardware-configuration.nix
+```

@@ -24,14 +24,13 @@
     font-awesome
     material-design-icons
 
-    (pkgs.callPackage ./fonts-completion.nix { })
+    (pkgs.callPackage ../packages/fonts-completion.nix { })
   ];
 
   fonts.fontconfig = {
     enable = true;
 
     antialias = true;
-    subpixel.rgba = "rgb";
 
     hinting = {
       enable = true;

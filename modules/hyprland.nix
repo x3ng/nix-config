@@ -13,12 +13,10 @@
     greeter.enable = true;
   };
 
-  services = {
-    logind.settings.Login = {
-      HandleLidSwitch = "suspend";
-      HandleLidSwitchExternalPower = "lock";
-      HandlePowerKey = "suspend";
-    };
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "lock";
+    HandlePowerKey = "suspend";
   };
 
   environment.systemPackages = with pkgs; [

@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   programs.appimage = {
     enable = true;

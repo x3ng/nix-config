@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   services.kmscon = {
     enable = true;

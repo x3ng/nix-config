@@ -9,21 +9,16 @@
   assertions = [
     {
       assertion = config.networking.networkmanager.enable;
-      message = "software/mihomo.nix requires NetworkManager. Also import software/networkmanager.nix.";
+      message = "Mihomo TUN integration requires NetworkManager.";
+    }
+    {
+      assertion =
+        config.services.resolved.enable && config.networking.networkmanager.dns == "systemd-resolved";
+      message = "Mihomo TUN DNS integration requires NetworkManager to use systemd-resolved.";
     }
   ];
 
-  # Mihomo's native TUN integration registers temporary link DNS with resolved.
-  # DHCP DNS remains configured and resumes when the TUN link is removed.
-  networking.networkmanager.dns = "systemd-resolved";
   networking.networkmanager.unmanaged = [ "interface-name:Mihomo" ];
-  services.resolved = {
-    enable = true;
-    settings.Resolve = {
-      DNSSEC = "no";
-      DNSOverTLS = "no";
-    };
-  };
 
   # NetworkManager enables Polkit. Let the restricted daemon manage only its
   # own link's DNS through Mihomo's native resolved integration.

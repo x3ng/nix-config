@@ -1,7 +1,3 @@
-{ ... }:
-
 {
-
   services.flatpak.enable = true;
-
 }

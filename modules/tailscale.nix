@@ -1,9 +1,4 @@
 {
-  config,
-  ...
-}:
-
-{
   services.tailscale = {
     enable = true;
     openFirewall = true;
@@ -14,8 +9,4 @@
       "--accept-dns=false"
     ];
   };
-
-  networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [
-    22
-  ];
 }

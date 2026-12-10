@@ -14,9 +14,8 @@ Repository ownership and instructions for agents are documented in
 | --- | --- |
 | `flake.nix`, `flake.lock` | Outputs and pinned inputs |
 | `hosts/` | Per-host composition and hardware overrides |
-| `system/` | Base system settings |
-| `hardware/` | Shared hardware modules |
-| `software/` | Optional system software and services |
+| `modules/` | Reusable NixOS configurations |
+| `packages/` | Local package definitions |
 | `disko/` | Disk layouts and filesystems |
 | `home/` | Home Manager packages and runtime modules |
 

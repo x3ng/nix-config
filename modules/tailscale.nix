@@ -1,3 +1,5 @@
+{ config, lib, ... }:
+
 {
   services.tailscale = {
     enable = true;
@@ -9,4 +11,7 @@
       "--accept-dns=false"
     ];
   };
+
+  networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts =
+    lib.optionals config.services.openssh.enable config.services.openssh.ports;
 }

@@ -50,6 +50,20 @@ in
   services.thermald.enable = true;
 
   fonts.fontconfig.subpixel.rgba = "rgb";
+  fonts.packages = with pkgs; [
+    inter
+    nerd-fonts.iosevka-term
+    jetbrains-mono
+    source-code-pro
+    monaspace
+    maple-mono.variable
+    sarasa-gothic
+    unifont
+    lxgw-wenkai
+    font-awesome
+    material-design-icons
+  ];
+
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "modesetting" ];
   environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";

@@ -3,28 +3,11 @@
 
 {
   fonts.packages = with pkgs; [
-    inter
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
-    corefonts
-    vista-fonts
-
-    nerd-fonts.iosevka-term
-    jetbrains-mono
-    source-code-pro
-    monaspace
-    maple-mono.variable
     maple-mono.NF-CN
-    sarasa-gothic
-    unifont
-    lxgw-wenkai
-
-    font-awesome
-    material-design-icons
-
-    (pkgs.callPackage ../packages/fonts-completion.nix { })
   ];
 
   fonts.fontconfig = {
@@ -46,16 +29,7 @@
         "Noto Serif"
         "Noto Serif CJK SC"
       ];
-      monospace = [
-        "Maple Mono NF CN"
-        "Sarasa Mono SC"
-        "IosevkaTerm Nerd Font Mono"
-        "Monaspace Neon"
-        "Monaspace Argon"
-        "JetBrains Mono"
-        "Source Code Pro"
-        "Unifont"
-      ];
+      monospace = [ "Maple Mono NF CN" ];
       emoji = [ "Noto Color Emoji" ];
     };
   };

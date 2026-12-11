@@ -22,7 +22,7 @@ let
   };
 in
 stdenvNoCC.mkDerivation {
-  pname = "fonts-completion";
+  pname = "office-compat-fonts";
   version = "unstable-2024";
 
   dontUnpack = true;

@@ -12,12 +12,12 @@
     ../../modules/steam.nix
     ../../modules/cosmic.nix
     ../../modules/kmscon.nix
-    ../../modules/mihomo.nix
     ../../modules/podman.nix
     ../../modules/flatpak.nix
     ../../modules/libvirt.nix
     ../../modules/appimage.nix
     ../../modules/firmware.nix
+    ../../modules/smartdns.nix
     ../../modules/waydroid.nix
     ../../modules/bluetooth.nix
     ../../modules/localsend.nix

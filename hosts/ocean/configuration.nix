@@ -87,17 +87,6 @@ in
   # User-space mounts, including AppImage, portals, GVfs and tools such as sshfs.
   programs.fuse.enable = true;
 
-  # Mihomo's native TUN integration registers temporary link DNS with resolved.
-  # DHCP DNS remains configured and resumes when the TUN link is removed.
-  networking.networkmanager.dns = "systemd-resolved";
-  services.resolved = {
-    enable = true;
-    settings.Resolve = {
-      DNSSEC = "no";
-      DNSOverTLS = "no";
-    };
-  };
-
   networking.firewall.enable = true;
   # DNS and DHCP for guests on libvirt's default NAT network.
   networking.firewall.interfaces.virbr0 = {

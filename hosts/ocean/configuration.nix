@@ -5,7 +5,7 @@ let
 in
 {
   networking.hostName = "ocean";
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
   time.timeZone = "Asia/Shanghai";
   i18n.defaultLocale = "en_US.UTF-8";
 

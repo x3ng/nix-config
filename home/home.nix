@@ -6,7 +6,7 @@
   home = {
     username = "xen";
     homeDirectory = "/home/xen";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
 
     sessionPath = [
       "$HOME/.local/bin"

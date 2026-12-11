@@ -44,6 +44,7 @@ in
 
   # The T480 throttled service subscribes to power-source changes via UPower.
   services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
 
   # Local thermal policy in addition to the upstream T480 throttling workaround.
   services.thermald.enable = true;
@@ -62,6 +63,8 @@ in
 
   # Compressed in-RAM swap; keeps memory headroom without disk wear.
   zramSwap.enable = true;
+
+  services.printing.enable = true;
 
   # UDisks provides device discovery and authorised mounting for desktop clients.
   services.udisks2.enable = true;

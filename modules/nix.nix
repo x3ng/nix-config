@@ -17,6 +17,7 @@
     libxcb
     libX11
   ];
+
   programs.nh.enable = true;
 
   environment.systemPackages = with pkgs; [

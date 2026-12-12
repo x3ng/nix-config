@@ -1,8 +1,8 @@
 # nix-config
 
-Personal NixOS and Home Manager configuration for the `ocean` host. NixOS
-manages hardware, storage, services, and system integration; Home Manager
-provides user software and its runtime environment. Some existing Home Manager
+NixOS manages hardware, storage, services, and system integration for `ocean`.
+Home Manager independently provides software and a runtime environment for
+`xen` across x86_64 Linux hosts. Some existing Home Manager
 modules also contain historical application settings.
 
 Repository ownership and instructions for agents are documented in
@@ -20,7 +20,7 @@ Repository ownership and instructions for agents are documented in
 | `home/` | Home Manager packages and runtime modules |
 
 The flake exposes `nixosConfigurations.ocean` and
-`homeConfigurations."xen@ocean"`.
+`homeConfigurations.xen`.
 
 ## Usage
 

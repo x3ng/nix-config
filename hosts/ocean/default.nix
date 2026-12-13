@@ -10,7 +10,7 @@
     ../../modules/audio.nix
     ../../modules/fonts.nix
     ../../modules/steam.nix
-    ../../modules/cosmic.nix
+    ../../modules/hyprland.nix
     ../../modules/kmscon.nix
     ../../modules/podman.nix
     ../../modules/flatpak.nix

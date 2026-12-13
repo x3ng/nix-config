@@ -6,44 +6,33 @@
     withUWSM = true;
   };
 
-  # Install the runtime and system integration; appearance policy stays in nullshell.
+  services.displayManager.ly = {
+    enable = true;
+    x11Support = false;
+  };
+
   programs.nullshell = {
     enable = true;
     appearance.portal.enable = true;
-    greeter.enable = true;
-  };
-
-  services.logind.settings.Login = {
-    HandleLidSwitch = "suspend";
-    HandleLidSwitchExternalPower = "lock";
-    HandlePowerKey = "suspend";
   };
 
   environment.systemPackages = with pkgs; [
-    # Toolkit appearance settings for this session without a desktop control center.
-    nwg-look
-    qt6Packages.qt6ct
-    # Qt Widgets style; select Breeze in qt6ct after installation.
-    kdePackages.breeze
-
-    # Screenshot and clipboard commands used by the Hyprland bindings/startup.
+    # Commands used directly by Hyprland, independently of the desktop shell.
     grim
     slurp
     satty
     wl-clipboard
     clipse
-
-    # Desktop controls and removable-media automount for this session.
     brightnessctl
     playerctl
-    pavucontrol
     udiskie
 
-    # Standalone archive manager.
-    xarchiver
-
-    # Session-wide appearance assets are also available to the greeter.
+    nwg-look
+    qt6Packages.qt6ct
+    kdePackages.breeze
     bibata-cursors
     papirus-icon-theme
+    pavucontrol
+    xarchiver
   ];
 }

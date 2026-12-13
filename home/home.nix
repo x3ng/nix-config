@@ -30,5 +30,6 @@
     ./modules/mpv.nix
     ./modules/trash.nix
     ./modules/fcitx5.nix
+    ./modules/hyprland-plugins.nix
   ];
 }

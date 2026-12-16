@@ -4,6 +4,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    openchamber.url = "github:openchamber/openchamber";
     nullshell = {
       url = "github:x3ng/nullshell/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,6 +26,7 @@
   outputs =
     {
       nixpkgs,
+      openchamber,
       nixos-hardware,
       home-manager,
       nullshell,
@@ -43,6 +45,7 @@
 
       homeConfigurations.xen = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        extraSpecialArgs = { inherit openchamber; };
         modules = [
           ./home/home.nix
         ];

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, openchamber, ... }:
 
 {
   home.packages = with pkgs; [
@@ -74,6 +74,8 @@
     emacs-pgtk
     vscode
     zed-editor
+    opencode-desktop
+    openchamber.packages.${pkgs.stdenv.hostPlatform.system}.openchamber-desktop
 
     # Desktop applications
     chromium

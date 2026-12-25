@@ -22,7 +22,7 @@
     ../../modules/bluetooth.nix
     ../../modules/localsend.nix
     ../../modules/tailscale.nix
-    ../../modules/clash-verge.nix
+    ../../modules/throne.nix
     ../../modules/user-groups.nix
     ../../modules/office-fonts.nix
     ../../modules/networkmanager.nix

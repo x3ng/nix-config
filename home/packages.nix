@@ -58,7 +58,6 @@
     lsof
     chafa
     glow
-    television
 
     kitty
     foot
@@ -74,10 +73,11 @@
     emacs-pgtk
     vscode
     zed-editor
-    opencode-desktop
+    super-productivity
 
     # Desktop applications
     chromium
+    gearlever
 
     # Common user tools, kept available when changing the desktop session.
     lxqt.pcmanfm-qt
@@ -98,7 +98,9 @@
     zathura
 
     # Documents and publishing
+    libreoffice
     wpsoffice-cn
+    onlyoffice-desktopeditors
     pandoc
     typst
     texliveFull
